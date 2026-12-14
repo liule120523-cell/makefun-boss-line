@@ -44,6 +44,9 @@ def validate(entry: str) -> str:
         raise ValueError("entry must keep the boss's question")
     if entry.count("show") != 2:
         raise ValueError("the question and the flip must both say show")
+    # Ownership is the grievance: my slide, your name, one initiative.
+    if entry.count("my slide") != 1 or entry.count("initiative") != 1:
+        raise ValueError("entry must keep one slide and one initiative")
     if not entry.endswith("you just keep showing it for me."):
         raise ValueError("entry must end on the reversal")
     return entry
